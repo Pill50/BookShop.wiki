@@ -21,23 +21,31 @@ We choose MySQL as our database management system. The database is hosted on AWS
 DDL command for creating `users` table:
 
 ```
-CREATE TABLE `users` (
-    `id` VARCHAR(191) NOT NULL,
-    `displayName` VARCHAR(191) NOT NULL,
-    `password` VARCHAR(191) NULL,
-    `email` VARCHAR(191) NOT NULL,
-    `avatar` TEXT NOT NULL,
-    `isLogin` BOOLEAN NOT NULL,
-    `role` VARCHAR(191) NOT NULL,
-    `status` INTEGER NOT NULL DEFAULT 1,
-    `authId` VARCHAR(191) NULL,
-    `loginFrom` VARCHAR(191) NULL,
-    `token` TEXT NULL,
-    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    `updatedAt` DATETIME(3) NOT NULL,
+CREATE TABLE "users" (
+    "id" TEXT NOT NULL,
+    "authId" TEXT,
+    "email" TEXT NOT NULL,
+    "address" TEXT,
+    "password" TEXT,
+    "avatar" TEXT,
+    "displayName" TEXT NOT NULL,
+    "gender" "Gender",
+    "phone" TEXT,
+    "isLogin" BOOLEAN NOT NULL,
+    "loginFrom" TEXT,
+    "status" INTEGER NOT NULL,
+    "attempts" INTEGER NOT NULL DEFAULT 0,
+    "role" "Role" NOT NULL DEFAULT 'CUSTOMER',
+    "accessToken" TEXT,
+    "confirmToken" TEXT,
+    "refreshToken" TEXT,
+    "resetToken" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
 
-    PRIMARY KEY (`id`)
-) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+    CONSTRAINT "users_pkey" PRIMARY KEY ("id")
+);
+
 ```
 Columns description:
 
@@ -47,38 +55,46 @@ Columns description:
 | `displayName` | VARCHAR(191) |             | Display name of the user.                      |
 | `password`    | VARCHAR(191) |             | Password of the user.                          |
 | `email`       | VARCHAR(191) |             | Email of the user.                             |
+| `address`     | VARCHAR(191) |             | Address of the user.                           |
+| `gender`      | TEXT         |             | Gender of the user.                            |
+| `phone`       | TEXT         |             | Phone number of the user.                      |
+| `attempts`    | INTEGER      |             | Numbers user attempts login failed.            |
 | `avatar`      | TEXT         |             | Avatar of the user.                            |
 | `isLogin`     | BOOLEAN      |             | Indicates whether the user is logged in.       |
 | `role`        | VARCHAR(191) |             | Role of the user (admin, user).                |
 | `status`      | INTEGER      |             | User status (0: Inactive, 1: Active).          |
 | `authId`      | VARCHAR(191) |             | Authentication ID of the user (if applicable). |
 | `loginFrom`   | VARCHAR(191) |             | Login from (if applicable).                    |
-| `token`       | TEXT         |             | Token of the user (if applicable).             |
+| `accessToken` | TEXT         |             | Access token of the user (if applicable).      |
+| `refreshToken`| TEXT         |             | Refresh token of the user (if applicable).     |
+| `confirmToken`| TEXT         |             | Confirm token of the user (if applicable).     |
+| `resetToken`  | TEXT         |             |  Reset token of the user (if applicable).      |
 | `createdAt`   | DATETIME(3)  |             | Date and time of user creation.                |
 | `updatedAt`   | DATETIME(3)  |             | Date and time of last user update.             |
 
-### 2. Questions
+### 2. Books
 
-DDL command for creating `questions` table:
+DDL command for creating `books` table:
 
 ```
-CREATE TABLE `questions` (
-    `id` VARCHAR(191) NOT NULL,
-    `userId` VARCHAR(191) NOT NULL,
-    `categoryId` VARCHAR(191) NOT NULL,
-    `title` TEXT NOT NULL,
-    `options` TEXT NOT NULL,
-    `answers` TEXT NOT NULL,
-    `image` TEXT NULL,
-    `type` INTEGER NOT NULL,
-    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    `updatedAt` DATETIME(3) NOT NULL,
+CREATE TABLE "books" (
+    "id" TEXT NOT NULL,
+    "authorId" TEXT NOT NULL,
+    "publisherId" TEXT NOT NULL,
+    "thumbnail" TEXT NOT NULL,
+    "title" TEXT NOT NULL,
+    "slug" TEXT NOT NULL,
+    "description" TEXT NOT NULL,
+    "price" DOUBLE PRECISION NOT NULL,
+    "discount" INTEGER NOT NULL DEFAULT 0,
+    "amount" INTEGER NOT NULL DEFAULT 0,
+    "soldNumber" INTEGER NOT NULL DEFAULT 0,
+    "isDeleted" BOOLEAN NOT NULL DEFAULT false,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
 
-    PRIMARY KEY (`id`)
-) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
-ALTER TABLE `questions` ADD CONSTRAINT `questions_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-ALTER TABLE `questions` ADD CONSTRAINT `questions_categoryId_fkey` FOREIGN KEY (`categoryId`) REFERENCES `categories`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+    CONSTRAINT "books_pkey" PRIMARY KEY ("id")
+);
 ```
 Columns description:
 | Column       | Type         | Key         | Description                                               |
