@@ -173,6 +173,8 @@ CREATE TABLE "feedbacks" (
 
     CONSTRAINT "feedbacks_pkey" PRIMARY KEY ("id")
 );
+
+ALTER TABLE "feedbacks" ADD COLUMN     "rating" INTEGER NOT NULL DEFAULT 1;
 ```
 Columns description:
 | Column       | Type         | Key         | Description                                               |
@@ -255,6 +257,11 @@ CREATE TABLE "orders" (
 
     CONSTRAINT "orders_pkey" PRIMARY KEY ("id")
 );
+
+CREATE TYPE "OrderStatus" AS ENUM ('PENDING', 'COMPLETED', 'SHIPPED', 'CANCELED');
+ALTER TABLE "orders" ALTER COLUMN "note" DROP NOT NULL;
+ALTER TABLE "orders" DROP COLUMN "status",
+ADD COLUMN     "status" "OrderStatus" NOT NULL;
 ```
 
 Columns description:
@@ -307,68 +314,94 @@ Columns description:
 | `createdAt`     | DATETIME(3)  |             | Date and time of order creation.                                    |
 | `updatedAt`     | DATETIME(3)  |             | Date and time of last order update.                                 |
 
+### 10. Promotions
 
+DDL command for creating `promotions` table:
 
-### 10. References between tables
+```
+CREATE TABLE "Promotion" (
+    "id" SERIAL NOT NULL,
+    "type" "PromotionType" NOT NULL,
+    "startDate" TIMESTAMP(3),
+    "endDate" TIMESTAMP(3),
+    "bookId" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updateddAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "Promotion_pkey" PRIMARY KEY ("id")
+);
+ALTER TABLE "promotion" ADD CONSTRAINT "promotion_bookId_fkey" FOREIGN KEY ("bookId") REFERENCES "books"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+```
+Columns description:
+| Column          | Type         | Key | Description                                                                 |
+| --------------- | ------------ | --- | --------------------------------------------------------------------------- |
+| `id`            | VARCHAR(191) | Primary key | Unique identifier for each order item.                              |
+| `bookId`        | VARCHAR(191) | Foreign key | Identifier of the book.                                             |
+| `type`          | VARCHAR(191) |             | Type of the promotion (0: Sale, 1: Popular.                         |
+| `startDate`     | INTEGER      |             | Start promotion day.                                                |
+| `endDate`       | INTEGER      |             | End promotion day.                                                  |
+| `createdAt`     | DATETIME(3)  |             | Date and time of order promotion .                                  |
+| `updatedAt`     | DATETIME(3)  |             | Date and time of last promotion update.                             |
+
+### 11. Books_Categories
+
+DDL command for creating `books_categories` table:
+
+```
+CREATE TABLE "book_categories" (
+    "booksId" TEXT NOT NULL,
+    "categoryId" TEXT NOT NULL,
+
+    CONSTRAINT "book_categories_pkey" PRIMARY KEY ("booksId","categoryId")
+);
+```
+Columns description:
+| Column          | Type         | Key | Description                                                                 |
+| --------------- | ------------ | --- | --------------------------------------------------------------------------- |
+| `booksId`       | VARCHAR(191) | Foreign key | Identifier of the book.                                             |
+| `categoryId`    | VARCHAR(191) | Foreign key | Identifier of the category.                                         |
+
+### 12. References between tables
 
 DDL command for adding foreign key constraints between tables:
 ```
-ALTER TABLE `questions` ADD CONSTRAINT `questions_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+-- CreateIndex
+CREATE UNIQUE INDEX "users_email_key" ON "users"("email");
+
+-- CreateIndex
+CREATE INDEX "user_email" ON "users"("email");
+
+-- CreateIndex
+CREATE INDEX "book_slug" ON "books"("slug");
 
 -- AddForeignKey
-ALTER TABLE `questions` ADD CONSTRAINT `questions_categoryId_fkey` FOREIGN KEY (`categoryId`) REFERENCES `categories`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "books" ADD CONSTRAINT "books_authorId_fkey" FOREIGN KEY ("authorId") REFERENCES "authors"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `quizzes` ADD CONSTRAINT `quizzes_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "books" ADD CONSTRAINT "books_publisherId_fkey" FOREIGN KEY ("publisherId") REFERENCES "publishers"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `quiz_questions` ADD CONSTRAINT `quiz_questions_quizId_fkey` FOREIGN KEY (`quizId`) REFERENCES `quizzes`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "feedbacks" ADD CONSTRAINT "feedbacks_bookId_fkey" FOREIGN KEY ("bookId") REFERENCES "books"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `quiz_questions` ADD CONSTRAINT `quiz_questions_questionId_fkey` FOREIGN KEY (`questionId`) REFERENCES `questions`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "feedbacks" ADD CONSTRAINT "feedbacks_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `participants` ADD CONSTRAINT `participants_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "orders" ADD CONSTRAINT "orders_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `participants` ADD CONSTRAINT `participants_quizId_fkey` FOREIGN KEY (`quizId`) REFERENCES `quizzes`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "orders" ADD CONSTRAINT "orders_shipperId_fkey" FOREIGN KEY ("shipperId") REFERENCES "shippers"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `user_questions` ADD CONSTRAINT `user_questions_participantId_fkey` FOREIGN KEY (`participantId`) REFERENCES `participants`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "order_details" ADD CONSTRAINT "order_details_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "orders"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `user_questions` ADD CONSTRAINT `user_questions_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "order_details" ADD CONSTRAINT "order_details_bookId_fkey" FOREIGN KEY ("bookId") REFERENCES "books"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `user_questions` ADD CONSTRAINT `user_questions_questionId_fkey` FOREIGN KEY (`questionId`) REFERENCES `questions`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "book_categories" ADD CONSTRAINT "book_categories_booksId_fkey" FOREIGN KEY ("booksId") REFERENCES "books"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `rooms` ADD CONSTRAINT `rooms_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "book_categories" ADD CONSTRAINT "book_categories_categoryId_fkey" FOREIGN KEY ("categoryId") REFERENCES "categories"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
--- AddForeignKey
-ALTER TABLE `rooms` ADD CONSTRAINT `rooms_quizId_fkey` FOREIGN KEY (`quizId`) REFERENCES `quizzes`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE `room_participants` ADD CONSTRAINT `room_participants_participantId_fkey` FOREIGN KEY (`participantId`) REFERENCES `participants`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE `room_participants` ADD CONSTRAINT `room_participants_roomId_fkey` FOREIGN KEY (`roomId`) REFERENCES `rooms`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 ```
-Foreign key constraints description:
-
-| Table name          | Column name     | Referenced table | Referenced column |
-| ------------------- | --------------- | ---------------- | ----------------- |
-| `questions`         | `userId`        | `users`          | `id`              |
-| `questions`         | `categoryId`    | `categories`     | `id`              |
-| `quizzes`           | `userId`        | `users`          | `id`              |
-| `quiz_questions`    | `quizId`        | `quizzes`        | `id`              |
-| `quiz_questions`    | `questionId`    | `questions`      | `id`              |
-| `participants`      | `userId`        | `users`          | `id`              |
-| `participants`      | `quizId`        | `quizzes`        | `id`              |
-| `user_questions`    | `participantId` | `participants`   | `id`              |
-| `user_questions`    | `userId`        | `users`          | `id`              |
-| `user_questions`    | `questionId`    | `questions`      | `id`              |
-| `rooms`             | `userId`        | `users`          | `id`              |
-| `rooms`             | `quizId`        | `quizzes`        | `id`              |
-| `room_participants` | `participantId` | `participants`   | `id`              |
-| `room_participants` | `roomId`        | `rooms`          | `id`              |
