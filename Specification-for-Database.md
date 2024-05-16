@@ -99,70 +99,40 @@ CREATE TABLE "books" (
 Columns description:
 | Column       | Type         | Key         | Description                                               |
 | ------------ | ------------ | ----------- | --------------------------------------------------------- |
-| `id`         | VARCHAR(191) | Primary key | Unique identifier for each question.                      |
-| `userId`     | VARCHAR(191) | Foreign key | Identifier of the user who created the question .         |
-| `categoryId` | VARCHAR(191) | Foreign key | Identifier of the category to which the question belongs. |
-| `title`      | TEXT         |             | Question's title.                                         |
-| `options`    | TEXT         |             | Options for the question.                                 |
-| `answers`    | TEXT         |             | Correct answers for the question.                         |
-| `image`      | TEXT         |             | Image associated with the question.                       |
-| `type`       | INTEGER      |             | Question type (MCQ: 0, SCQ: 1, Written: 2, True/False: 3).                        |
+| `id`         | VARCHAR(191) | Primary key | Unique identifier for each book.                          |
+| `authorId`   | VARCHAR(191) | Foreign key | Identifier of the user who books's author .               |
+| `publisherId`| VARCHAR(191) | Foreign key | Identifier of the user who books's publisher.             |
+| `title`      | TEXT         |             | Book's title.                                             |
+| `thumbnail`  | TEXT         |             | URL image of the book.                                    |
+| `slug`       | TEXT         |             | Slug of the book.                                         |
+| `description`| TEXT         |             | Description about the book.                               |
+| `price`      | INTEGER      |             | Book's price.                                             | 
+| `discount`   | INTEGER      |             | Book's discount.                                          |
+| `amount`     | INTEGER      |             | Number of books in stock.                                 |
+| `soldNumber` | INTEGER      |             | Number of books are sold out.                             |
+| `isDeleted`  | BOOLEAN|     |             | Check contrain book is deleted or not before buying       |
 | `createdAt`  | DATETIME(3)  |             | Date and time of question creation.                       |
 | `updatedAt`  | DATETIME(3)  |             | Date and time of last question update.                    |
 
-### 3. Quizzes
+### 3. Authors
 
-DDL command for creating `quizzes` table:
+DDL command for creating `authors` table:
 ```
-CREATE TABLE `quizzes` (
-    `id` VARCHAR(191) NOT NULL,
-    `userId` VARCHAR(191) NOT NULL,
-    `title` TEXT NOT NULL,
-    `numberQuestions` INTEGER NOT NULL,
-    `description` TEXT NOT NULL,
-    `image` TEXT NOT NULL,
-    `durationMins` INTEGER NOT NULL,
-    `isRandom` BOOLEAN NOT NULL,
-    `isRandomOption` BOOLEAN NOT NULL,
-    `attempts` INTEGER NOT NULL,
-    `point` INTEGER NOT NULL,
-    `passingPoint` INTEGER NOT NULL,
-    `passed` BOOLEAN NOT NULL,
-    `difficultyLevel` INTEGER NOT NULL DEFAULT 0,
-    `startDate` DATETIME(3) NOT NULL,
-    `endDate` DATETIME(3) NOT NULL,
-    `isActivated` BOOLEAN NOT NULL,
-    `isShared` BOOLEAN NOT NULL,
-    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    `updatedAt` DATETIME(3) NOT NULL,
+CREATE TABLE "authors" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
 
-    PRIMARY KEY (`id`)
-) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
-ALTER TABLE `quizzes` ADD CONSTRAINT `quizzes_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+    CONSTRAINT "authors_pkey" PRIMARY KEY ("id")
+);
 ```
 Columns description:
 
 | Column            | Type         | Key         | Description                                                    |
 | ----------------- | ------------ | ----------- | -------------------------------------------------------------- |
-| `id`              | VARCHAR(191) | Primary key | Unique identifier for each quiz.                               |
-| `userId`          | VARCHAR(191) | Foreign key | Identifier of the user who created the quiz.                   |
-| `title`           | TEXT         |             | Quiz's title.                                                  |
-| `numberQuestions` | INTEGER      |             | Number of questions in the quiz.                               |
-| `description`     | TEXT         |             | Quiz's description.                                            |
-| `image`           | TEXT         |             | Image associated with the quiz.                                |
-| `durationMins`    | INTEGER      |             | Quiz's duration in minutes.                                    |
-| `isRandom`        | BOOLEAN      |             | Indicates whether the questions in the quiz are randomized.    |
-| `isRandomOption`  | BOOLEAN      |             | Indicates whether the options in the questions are randomized. |
-| `attempts`        | INTEGER      |             | Number of attempts allowed for the quiz.                       |
-| `point`           | INTEGER      |             | Total points for the quiz.                                     |
-| `passingPoint`    | INTEGER      |             | Passing point for the quiz.                                    |
-| `passed`          | BOOLEAN      |             | Indicates whether the user has passed the quiz.                |
-| `difficultyLevel` | INTEGER      |             | Difficulty level of the quiz (0: Easy, 1: Medium, 2: Hard).    |
-| `startDate`       | DATETIME(3)  |             | Date and time when the quiz starts.                            |
-| `endDate`         | DATETIME(3)  |             | Date and time when the quiz ends.                              |
-| `isActivated`     | BOOLEAN      |             | Indicates whether the quiz is activated.                       |
-| `isShared`        | BOOLEAN      |             | Indicates whether the quiz is shared.                          |
+| `id`              | VARCHAR(191) | Primary key | Unique identifier for each author.                             |
+| `name`            | TEXT         |             | Author's name.                                                 |
 | `createdAt`       | DATETIME(3)  |             | Date and time of quiz creation.                                |
 | `updatedAt`       | DATETIME(3)  |             | Date and time of last quiz update.                             |
 
@@ -170,192 +140,172 @@ Columns description:
 
 DDL command for creating `categories` table:
 ```
-CREATE TABLE `categories` (
-    `id` VARCHAR(191) NOT NULL,
-    `parentId` VARCHAR(191) NULL,
-    `name` VARCHAR(191) NOT NULL,
-    `icon` TEXT NOT NULL,
-    `status` INTEGER NOT NULL DEFAULT 1,
-    `sortOrder` INTEGER NOT NULL DEFAULT 0,
-    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    `updatedAt` DATETIME(3) NOT NULL,
+CREATE TABLE "categories" (
+    "id" TEXT NOT NULL,
+    "title" TEXT NOT NULL,
+    "thumbnail" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
 
-    PRIMARY KEY (`id`)
-) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+    CONSTRAINT "categories_pkey" PRIMARY KEY ("id")
+);
 ```
 Columns description:
 | Column      | Type         | Key         | Description                                        |
 | ----------- | ------------ | ----------- | -------------------------------------------------- |
 | `id`        | VARCHAR(191) | Primary key | Unique identifier for each category.               |
-| `parentId`  | VARCHAR(191) | Foreign key | Identifier of the parent category (if applicable). |
-| `name`      | VARCHAR(191) |             | Category's name.                                   |
-| `icon`      | TEXT         |             | Icon associated with the category.                 |
-| `status`    | INTEGER      |             | Category status (0: Inactive, 1: Active).          |
-| `sortOrder` | INTEGER      |             | Sort order for the category.                       |
+| `title`     | VARCHAR(191) |             | Category's title.                                  |
+| `thumbnail` | TEXT         |             | URL image of category.                             |
 | `createdAt` | DATETIME(3)  |             | Date and time of category creation.                |
 | `updatedAt` | DATETIME(3)  |             | Date and time of last category update.             |
 
-### 5. Quiz_questions
+### 5. Feedbacks
 
-DDL command for creating `quiz_questions` table:
+DDL command for creating `feedbacks` table:
 ```
-CREATE TABLE `quiz_questions` (
-    `id` VARCHAR(191) NOT NULL,
-    `quizId` VARCHAR(191) NOT NULL,
-    `questionId` VARCHAR(191) NOT NULL,
-    `sortOrder` INTEGER NOT NULL,
+CREATE TABLE "feedbacks" (
+    "id" TEXT NOT NULL,
+    "bookId" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "content" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
 
-    PRIMARY KEY (`id`)
-) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
-ALTER TABLE `quiz_questions` ADD CONSTRAINT `quiz_questions_quizId_fkey` FOREIGN KEY (`quizId`) REFERENCES `quizzes`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-ALTER TABLE `quiz_questions` ADD CONSTRAINT `quiz_questions_questionId_fkey` FOREIGN KEY (`questionId`) REFERENCES `questions`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+    CONSTRAINT "feedbacks_pkey" PRIMARY KEY ("id")
+);
 ```
 Columns description:
 | Column       | Type         | Key         | Description                                               |
 | ------------ | ------------ | ----------- | --------------------------------------------------------- |
-| `id`         | VARCHAR(191) | Primary key | Unique identifier for each quiz-question relationship.    |
-| `quizId`     | VARCHAR(191) | Foreign key | Identifier of the quiz.                                   |
-| `questionId` | VARCHAR(191) | Foreign key | Identifier of the question.                               |
-| `sortOrder`  | INTEGER      |             | Sort order for the question in the quiz.                  |
+| `id`         | VARCHAR(191) | Primary key | Unique identifier for each feedback                       |
+| `bookId`     | VARCHAR(191) | Foreign key | Identifier of the book.                                   |
+| `userId`     | VARCHAR(191) | Foreign key | Identifier of the user.                                   |
+| `content`    | VARCHAR(191) |             | Feedback content.                                         |
+| `rating`     | INTEGER      |             | Rating of the user about the book.                        |
+| `createdAt`  | DATETIME(3)  |             | Date and time of feedback creation.                       |
+| `updatedAt`  | DATETIME(3)  |             | Date and time of last feedback update.                    |
 
-### 6. Participants
 
-DDL command for creating `participants` table:
+### 6. Shippers
+
+DDL command for creating `shippers` table:
 ```
-CREATE TABLE `participants` (
-    `id` VARCHAR(191) NOT NULL,
-    `userId` VARCHAR(191) NOT NULL,
-    `quizId` VARCHAR(191) NOT NULL,
-    `questions` INTEGER NULL,
-    `correct` INTEGER NULL,
-    `totalAttempt` INTEGER NOT NULL DEFAULT 1,
-    `point` INTEGER NOT NULL,
-    `startedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    `completedAt` DATETIME(3) NULL,
-    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    `updatedAt` DATETIME(3) NOT NULL,
+CREATE TABLE "shippers" (
+    "id" TEXT NOT NULL,
+    "companyName" TEXT NOT NULL,
+    "phone" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
 
-    PRIMARY KEY (`id`)
-) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
-ALTER TABLE `participants` ADD CONSTRAINT `participants_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-ALTER TABLE `participants` ADD CONSTRAINT `participants_quizId_fkey` FOREIGN KEY (`quizId`) REFERENCES `quizzes`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+    CONSTRAINT "shippers_pkey" PRIMARY KEY ("id")
+);
 ```
 
 Columns description:
-| Column        | Type         | Key | Description                                                                 |
+| Column        | Type         | Key          | Description                                                        |
 | ------------- | ------------ | --- | --------------------------------------------------------------------------- |
-| `id`          | VARCHAR(191) | Primary key | Unique identifier for each participant.                                      |
-| `userId`      | VARCHAR(191) | Foreign key | Identifier of the user.                                                     |
-| `quizId`      | VARCHAR(191) | Foreign key | Identifier of the quiz.                                                     |
-| `questions`   | INTEGER      |     | Number of questions answered by the participant.                            |
-| `correct`     | INTEGER      |     | Number of correct answers given by the participant.                         |
-| `totalAttempt`| INTEGER      |     | Total number of attempts made by the participant.                           |
-| `point`       | INTEGER      |     | Total points earned by the participant.                                     |
-| `startedAt`   | DATETIME(3)  |     | Date and time when the participant started the quiz.                        |
-| `completedAt` | DATETIME(3)  |     | Date and time when the participant completed the quiz.                      |
-| `createdAt`   | DATETIME(3)  |     | Date and time of participant creation.                                      |
-| `updatedAt`   | DATETIME(3)  |     | Date and time of last participant update.                                   |
-### 7. User_questions
+| `id`          | VARCHAR(191) | Primary key  | Unique identifier for each shipper.                                |
+| `companyName` | TEXT         |              | Company name of the shipper.                                       |
+| `phone`       | TEXT         |              | Phone number of the shipper.                                       |
+| `createdAt`   | DATETIME(3)  |              | Date and time of shipper creation.                                 |
+| `updatedAt`   | DATETIME(3)  |              | Date and time of last shipper update.                              |
 
-DDL command for creating `user_questions` table:
+### 7. publishers
+
+DDL command for creating `publishers` table:
 ```
-CREATE TABLE `user_questions` (
-    `id` VARCHAR(191) NOT NULL,
-    `userId` VARCHAR(191) NOT NULL,
-    `participantId` VARCHAR(191) NOT NULL,
-    `questionId` VARCHAR(191) NOT NULL,
-    `question` VARCHAR(191) NOT NULL,
-    `image` TEXT NULL,
-    `options` TEXT NOT NULL,
-    `correct` TEXT NOT NULL,
-    `givenAnswers` TEXT NOT NULL,
-    `score` INTEGER NOT NULL,
-    `timestamp` DATETIME(3) NOT NULL,
+CREATE TABLE "publishers" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
 
-    PRIMARY KEY (`id`)
-) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+    CONSTRAINT "publishers_pkey" PRIMARY KEY ("id")
+);
 
-ALTER TABLE `user_questions` ADD CONSTRAINT `user_questions_participantId_fkey` FOREIGN KEY (`participantId`) REFERENCES `participants`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-ALTER TABLE `user_questions` ADD CONSTRAINT `user_questions_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-ALTER TABLE `user_questions` ADD CONSTRAINT `user_questions_questionId_fkey` FOREIGN KEY (`questionId`) REFERENCES `questions`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+```
+
+Columns description:
+| Column        | Type         | Key          | Description                                                        |
+| ------------- | ------------ | --- | --------------------------------------------------------------------------- |
+| `id`          | VARCHAR(191) | Primary key  | Unique identifier for each shipper.                                |
+| `name`        | TEXT         |              | Name of the publisher.                                             |
+| `createdAt`   | DATETIME(3)  |              | Date and time of publisher creation.                               |
+| `updatedAt`   | DATETIME(3)  |              | Date and time of last publisher update.                            |
+
+
+### 8. Orders
+
+DDL command for creating `orders` table:
+
+```
+CREATE TABLE "orders" (
+    "id" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "shipperId" TEXT NOT NULL,
+    "recieverName" TEXT NOT NULL,
+    "address" TEXT NOT NULL,
+    "recieverPhone" TEXT NOT NULL,
+    "note" TEXT NOT NULL,
+    "status" TEXT NOT NULL,
+    "amount" DOUBLE PRECISION NOT NULL,
+    "totalPrice" DOUBLE PRECISION NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "orders_pkey" PRIMARY KEY ("id")
+);
 ```
 
 Columns description:
 | Column          | Type         | Key | Description                                                                 |
-| --------------- | ------------ | --- | --------------------------------------------------------------------------- |
-| `id`            | VARCHAR(191) | Primary key | Unique identifier for each user-question relationship.                      |
-| `userId`        | VARCHAR(191) | Foreign key | Identifier of the user.                                                     |
-| `participantId` | VARCHAR(191) | Foreign key | Identifier of the participant.                                               |
-| `questionId`    | VARCHAR(191) | Foreign key | Identifier of the question.                                                  |
-| `question`      | VARCHAR(191) |     | Question's title.                                                            |
-| `image`         | TEXT         |     | Image associated with the question.                                          |
-| `options`       | TEXT         |     | Options for the question.                                                    |
-| `correct`       | TEXT         |     | Correct answers for the question.                                            |
-| `givenAnswers`  | TEXT         |     | Answers given by the user.                                                   |
-| `score`         | INTEGER      |     | Score earned by the user for the question.                                   |
-| `timestamp`     | DATETIME(3)  |     | Date and time when the user answered the question.                           |
+| -----------     | ------------ | --- | --------------------------------------------------------------------------- |
+| `id`            | VARCHAR(191) | Primary key | Unique identifier for each order.                                   |
+| `userId`        | VARCHAR(191) | Foreign key | Identifier of the user who created the order.                       |
+| `shipperId`     | VARCHAR(191) | Foreign key | Identifier of the shipper.                                          |
+| `recieverName`  | VARCHAR(191) |             | The name of the person who recieve the order.                       |
+| `recieverPhone` | VARCHAR(191) |             | The name of the person who recieve the order.                       |
+| `address`       | VARCHAR(191) |             | The address of the reciever.                                        |
+| `note`          | VARCHAR(191) |             | Note of the order.                                                  |
+| `status`        | INTEGER      |             | Status of order (0: Pending, 1: Completed, 2: Shipped, 3: Cancel    |
+| `amount`        | INTEGER      |             | Total books in order.                                               |
+| `totalPrice`    | INTEGER      |             | Total prices of the order.                                          |
+| `createdAt`     | DATETIME(3)  |             | Date and time of order creation.                                    |
+| `updatedAt`     | DATETIME(3)  |             | Date and time of last order update.                                 |
 
+### 9. Order_details
 
-### 8. Rooms
-
-DDL command for creating `rooms` table:
-
-```
-CREATE TABLE `rooms` (
-    `id` VARCHAR(191) NOT NULL,
-    `PIN` VARCHAR(191) NOT NULL,
-    `userId` VARCHAR(191) NOT NULL,
-    `quizId` VARCHAR(191) NOT NULL,
-    `count` INTEGER NOT NULL,
-    `isStarted` BOOLEAN NOT NULL,
-    `isPublic` BOOLEAN NOT NULL,
-    `type` INTEGER NOT NULL,
-    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-
-    PRIMARY KEY (`id`)
-) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
-ALTER TABLE `rooms` ADD CONSTRAINT `rooms_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-ALTER TABLE `rooms` ADD CONSTRAINT `rooms_quizId_fkey` FOREIGN KEY (`quizId`) REFERENCES `quizzes`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-```
-
-Columns description:
-| Column      | Type         | Key | Description                                                                 |
-| ----------- | ------------ | --- | --------------------------------------------------------------------------- |
-| `id`        | VARCHAR(191) | Primary key | Unique identifier for each room.                                             |
-| `userId`    | VARCHAR(191) | Foreign key | Identifier of the user who created the room.                                 |
-| `quizId`    | VARCHAR(191) | Foreign key | Identifier of the quiz.                                                      |
-| `PIN`       | VARCHAR(191) |     | PIN of the room.                                                             |
-| `count`     | INTEGER      |     | Maximum number of participants in the room.                                          |
-| `isStarted` | BOOLEAN      |     | Indicates whether the room has started.                                      |
-| `isPublic`  | BOOLEAN      |     | Indicates whether the room is public.                                        |
-| `type`      | INTEGER      |     | Room type (0: Solo, 1: Group).                                                 |
-| `createdAt` | DATETIME(3)  |     | Date and time of room creation.                                              |
-
-### 9. Room_participants
-
-DDL command for creating `room_participants` table:
+DDL command for creating `order_details` table:
 
 ```
-CREATE TABLE `room_participants` (
-    `id` VARCHAR(191) NOT NULL,
-    `roomId` VARCHAR(191) NOT NULL,
-    `participantId` VARCHAR(191) NOT NULL,
+CREATE TABLE "order_details" (
+    "id" TEXT NOT NULL,
+    "orderId" TEXT NOT NULL,
+    "bookId" TEXT NOT NULL,
+    "amount" INTEGER NOT NULL,
+    "price" INTEGER NOT NULL,
+    "totalPrice" INTEGER NOT NULL,
+    "discount" INTEGER NOT NULL,
+    "orderDate" TIMESTAMP(3) NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
 
-    PRIMARY KEY (`id`)
-) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
-ALTER TABLE `room_participants` ADD CONSTRAINT `room_participants_participantId_fkey` FOREIGN KEY (`participantId`) REFERENCES `participants`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-ALTER TABLE `room_participants` ADD CONSTRAINT `room_participants_roomId_fkey` FOREIGN KEY (`roomId`) REFERENCES `rooms`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+    CONSTRAINT "order_details_pkey" PRIMARY KEY ("id")
+);
 ```
 Columns description:
 | Column          | Type         | Key | Description                                                                 |
 | --------------- | ------------ | --- | --------------------------------------------------------------------------- |
-| `id`            | VARCHAR(191) | Primary key | Unique identifier for each room-participant relationship.                   |
-| `roomId`        | VARCHAR(191) | Foreign key | Identifier of the room.                                                     |
-| `participantId` | VARCHAR(191) | Foreign key | Identifier of the participant.                                               |
+| `id`            | VARCHAR(191) | Primary key | Unique identifier for each order item.                              |
+| `orderId`       | VARCHAR(191) | Foreign key | Identifier of the order which the order item in.                    |
+| `bookId`        | VARCHAR(191) | Foreign key | Identifier of the book.                                             |
+| `discount`      | INTEGER      |             | Discount of the order item.                                         |
+| `price`         | INTEGER      |             | Price of the order item.                                            |
+| `amount`        | INTEGER      |             | Total order items.                                                  |
+| `totalPrice`    | INTEGER      |             | Total prices of the order item.                                     |
+| `orderDate`     | DATETIME(3)  |             | Date buying the order.                                              |
+| `createdAt`     | DATETIME(3)  |             | Date and time of order creation.                                    |
+| `updatedAt`     | DATETIME(3)  |             | Date and time of last order update.                                 |
 
 
 
