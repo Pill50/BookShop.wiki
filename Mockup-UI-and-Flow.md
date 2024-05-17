@@ -1,0 +1,21 @@
+## Customer
+- [1. Home page](#1-home)
+- [2. Search book page](#2-search_book)
+- [3. Book detail page](#3-book_detail)
+- [4. Profile page](#4-profile)
+- [5. Cart page](#5-cart)
+- [6. About page](#6-about)
+- [7. View history order page](#7-order_history)
+- [8. Login/Signup page](#8-auth)
+- [9. Change password page](#9-change_password)
+- [10. Reset password page](#10-reset_pasword)
+- [11. Forgot password page](#11-forgot_pasword)
+
+## Admin
+- [1. Login/Signup page](#12_auth_admin)
+- [2. Manage book page](#13_book_admin)
+- [3. Manage category page](#14_category_admin)
+- [4. Manage order page](#15_order_admin)
+- [5. Manage promotion page](#16_promotion_admin)
+- [6. Manage feedback page](#17_feedback_admin)
+- [7. Manage aboutpage](#18_about_admin)
