@@ -12,7 +12,7 @@
 - [12. References between tables](#10-references-between-tables)
 
 ## 1. Database Specification <!-- omit in toc -->
-We choose MySQL as our database management system. The database is hosted on AWS RDS. The database is designed with 9 tables: `users`, `questions`, `categories`, `rooms`, `participants`, `quizzes`, `user_questions`, `quiz_questions`, `room_participants`. The database diagram is shown below:
+We choose PostgreSQL as our database management system. The database is hosted on AWS RDS. The database is designed with 9 tables: `users`, `questions`, `categories`, `rooms`, `participants`, `quizzes`, `user_questions`, `quiz_questions`, `room_participants`. The database diagram is shown below:
 
 ![ER diagram](https://github.com/Pill50/BookShop/assets/70811800/cf19bccd-5d49-4800-ad1e-90dfca82157d)
 
