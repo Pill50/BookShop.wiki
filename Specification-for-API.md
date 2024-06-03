@@ -563,7 +563,7 @@ Response messages:
 ### 11. Get user profile
 
 ```
-GET {{baseURL}}/api/user/profile
+GET {{baseURL}}/user/profile
 ```
 
 Description: Get user's information
