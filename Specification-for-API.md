@@ -48,27 +48,26 @@ Response body:
 
 ```
 {
-    "statusCode": 201,
-    "message": "Registered successfully, please check verification link in your email",
-    "data": null
+    "data": {
+        "register": true
+    }
 }
 ```
 
-Response codes:
-| Status Code | Message | Description |
-| ------------- | ------------------------------------------------ | ---------------------------------------------- |
-| 201 | Registered successfully, please check verification link in your email | Register successfully, sent verification link to registered email |
-400 | Validation failed | Validate request body with constraints and throw errors if any |
-400 | Password do not match confirm password | Password and confirm password don't match |
-400 | User with this email already exists, please confirm your email | User with this email already exists and account is not activated |
-400 | User with this email already exists, please login | User with this email already exists and account is activated |
+Response message:
+| Message | Description |
+| ------------------------------------------------ | ---------------------------------------------- |
+| Registered successfully, please check verification link in your email | Register successfully, sent verification link to registered email |
+| Validation failed | Validate request body with constraints and throw errors if any |
+| Password do not match confirm password | Password and confirm password don't match |
+| User with this email already exists, please confirm your email | User with this email already exists and account is not activated |
+| User is already activate login | User with this email already exists and account is activated |
 
 ### 2. Login
 
 ```
 POST http://localhost:8080/graphql
 ```
-
 Description: Login with email and password
 
 Request body:
@@ -99,31 +98,31 @@ Response body :
 
 ```
 {
-    "statusCode": 200,
-    "message": "User logged in successfully",
     "data": {
-        "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im5nb2dpYXBob25nMzIxQGdtYWlsLmNvbSIsImlkIjoiY2xqcXZrMDhlMDAwMHNibDBpaHA4aTgzbCIsInJvbGUiOiJ1c2VyIiwiZGlzcGxheU5hbWUiOiJOZ28gR2lhIFBob25nIiwiYXZhdGFyIjoiaHR0cHM6Ly9jZG4uZGlzY29yZGFwcC5jb20vYXR0YWNobWVudHMvMTEyNjMyMTM3NTMzMDY5NzI3OC8xMTI2MzM3ODc3MjQwOTcxMzA0L2tpc3NwbmctbmluamEtY29tcHV0ZXItaWNvbnMtYXZhdGFyLXNhbXVyYWktYW5nbGUtNWI0NzkwZjZjMzk4OTEucG5nIiwic3RhdHVzIjoxLCJpYXQiOjE2ODg2NTE1MjYsImV4cCI6MTY4ODY1MTUzNn0.CfsH4jyZ84qr39YJoBjAYvjOqOyNxqQUPEn7weQrW80",
-        "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im5nb2dpYXBob25nMzIxQGdtYWlsLmNvbSIsImlkIjoiY2xqcXZrMDhlMDAwMHNibDBpaHA4aTgzbCIsInJvbGUiOiJ1c2VyIiwiZGlzcGxheU5hbWUiOiJOZ28gR2lhIFBob25nIiwiYXZhdGFyIjoiaHR0cHM6Ly9jZG4uZGlzY29yZGFwcC5jb20vYXR0YWNobWVudHMvMTEyNjMyMTM3NTMzMDY5NzI3OC8xMTI2MzM3ODc3MjQwOTcxMzA0L2tpc3NwbmctbmluamEtY29tcHV0ZXItaWNvbnMtYXZhdGFyLXNhbXVyYWktYW5nbGUtNWI0NzkwZjZjMzk4OTEucG5nIiwic3RhdHVzIjoxLCJpYXQiOjE2ODg2NTE1MjYsImV4cCI6MTY4ODczNzkyNn0.OFZu2r3WQqaH8CTAaR9SZJxpg2yGHz7vzOSyfresoo0",
-        "user": {
-            "id": "cljqvk08e0000sbl0ihp8i83l",
-            "email": "ngogiaphong321@gmail.com",
-            "displayName": "Tran Vinh Phuc",
-            "avatar": "https://cdn.discordapp.com/attachments/1126321375330697278/1126337877240971304/kisspng-ninja-computer-icons-avatar-samurai-angle-5b4790f6c39891.png",
-            "role": "user",
-            "status": 1
+        "login": {
+            "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InZpbmhwaHVjY3NlQGdtYWlsLmNvbSIsImlkIjoiNDFiMGNhMDYtNGQzOS00ZjFlLWEzYTMtNjgwMzczNWYyMDIzIiwicm9sZSI6IkNVU1RPTUVSIiwiZGlzcGxheU5hbWUiOiJWxKluaCBQaMO6YyBUcuG6p24iLCJhdmF0YXIiOiJodHRwczovL3Jlcy5jbG91ZGluYXJ5LmNvbS9kbmV4Y2hmeHIvaW1hZ2UvdXBsb2FkL3YxNzEzODQwNzg2L3NhbXBsZXMvc21pbGUuanBnIiwiYWRkcmVzcyI6IjQ1IFTDom4gTOG6rXAsIETEqSBBbiwgQsOsbmggRMawxqFuZyIsInBob25lIjoiMDM5NjM1MDM2OSIsImdlbmRlciI6Ik1BTEUiLCJzdGF0dXMiOjEsImlhdCI6MTcxNzM4MjAyMiwiZXhwIjoxNzE3NDY4NDIyfQ.CQ1c_MumqSi9YySfOTrb2TCGPIz7HegBjRPN7yUTSLo",
+            "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InZpbmhwaHVjY3NlQGdtYWlsLmNvbSIsImlkIjoiNDFiMGNhMDYtNGQzOS00ZjFlLWEzYTMtNjgwMzczNWYyMDIzIiwicm9sZSI6IkNVU1RPTUVSIiwiZGlzcGxheU5hbWUiOiJWxKluaCBQaMO6YyBUcuG6p24iLCJhdmF0YXIiOiJodHRwczovL3Jlcy5jbG91ZGluYXJ5LmNvbS9kbmV4Y2hmeHIvaW1hZ2UvdXBsb2FkL3YxNzEzODQwNzg2L3NhbXBsZXMvc21pbGUuanBnIiwiYWRkcmVzcyI6IjQ1IFTDom4gTOG6rXAsIETEqSBBbiwgQsOsbmggRMawxqFuZyIsInBob25lIjoiMDM5NjM1MDM2OSIsImdlbmRlciI6Ik1BTEUiLCJzdGF0dXMiOjEsImlhdCI6MTcxNzM4MjAyMiwiZXhwIjoxNzE4MjQ2MDIyfQ.wx4G2CMZjd0N3ZCixaBqWz5DPYKs-N2FX4jZCC4hrpM",
+            "user": {
+                "id": "41b0ca06-4d39-4f1e-a3a3-6803735f2023",
+                "email": "vinhphuccse@gmail.com",
+                "displayName": "Vĩnh Phúc Trần",
+                "avatar": "https://res.cloudinary.com/dnexchfxr/image/upload/v1713840786/samples/smile.jpg",
+                "role": "CUSTOMER",
+                "status": 1
+            }
         }
     }
 }
 ```
 
-Response codes:
+Response messages:
 
-| Status Code | Message                                                  | Description                                                          |
-| ----------- | -------------------------------------------------------- | -------------------------------------------------------------------- |
-| 200         | User logged in successfully                              | Login successfully, return access token, refresh token and user info |
-| 400         | Validation failed                                        | Validate request body with constraints and throw errors if any   |
-| 400         | Your account is not activated, please confirm your email | User with this email already exists and account is not activated     |
-| 400         | Invalid credentials                                      | Invalid email or password                                            |
+| Message                                                  | Description                                                          |
+| -------------------------------------------------------- | -------------------------------------------------------------------- |
+| User logged in successfully                              | Login successfully, return access token, refresh token and user info |
+| Validation failed                                        | Validate request body with constraints and throw errors if any   |
+| Your account is not activated, please confirm your email | User with this email already exists and account is not activated     |
+| Invalid credentials                                      | Invalid email or password                                            |
 
 ### 3. Get me
 
@@ -137,9 +136,12 @@ Headers :
 ```
 Authorization: Bearer token
 ```
-
-Request body: None
-
+Request body: 
+```
+{
+  "query": "query { getMe { id avatar role gender address displayName email phone } }"
+}
+```
 Request body constraints: None
 
 Optional query parameters: None
@@ -148,29 +150,29 @@ Response body:
 
 ```
 {
-    "statusCode": 200,
-    "message": "User retrieved successfully",
     "data": {
-        "email": "ngogiaphong321@gmail.com",
-        "id": "cljqvk08e0000sbl0ihp8i83l",
-        "role": "user",
-        "displayName": "Tran Vinh Phuc",
-        "avatar": "https://cdn.discordapp.com/attachments/1126321375330697278/1126337877240971304/kisspng-ninja-computer-icons-avatar-samurai-angle-5b4790f6c39891.png",
-        "status": 1,
-        "iat": 1688651526,
-        "exp": 1688651536
+        "getMe": {
+            "id": "41b0ca06-4d39-4f1e-a3a3-6803735f2023",
+            "avatar": "https://res.cloudinary.com/dnexchfxr/image/upload/v1713840786/samples/smile.jpg",
+            "role": "CUSTOMER",
+            "gender": "MALE",
+            "address": "45 Tân Lập, Dĩ An, Bình Dương",
+            "displayName": "Vĩnh Phúc Trần",
+            "email": "vinhphuccse@gmail.com",
+            "phone": "0396350369"
+        }
     }
 }
 ```
 
-Response codes:
+Response messages:
 
-| Status Code | Message                     | Description                |
-| ----------- | --------------------------- | -------------------------- |
-| 200         | User retrieved successfully | Get user info successfully |
-| 401         | Unauthorized                | Access token is expired    |
-| 401         | Unauthorized                | Invalid token is sent           |
-| 401         | Unauthorized                | No token is sent           |
+| Message                     | Description                |
+| --------------------------- | -------------------------- |
+| User retrieved successfully | Get user info successfully |
+| Unauthorized                | Access token is expired    |
+| Unauthorized                | Invalid token is sent      |
+| Unauthorized                | No token is sent           |
 
 ### 4. Refresh token
 
@@ -206,27 +208,27 @@ Response body :
 
 ```
 {
-    "statusCode": 201,
-    "message": "Tokens refreshed successfully",
     "data": {
-        "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im5nb2dpYXBob25nMzIxQGdtYWlsLmNvbSIsImlkIjoiY2xqcXZrMDhlMDAwMHNibDBpaHA4aTgzbCIsInJvbGUiOiJ1c2VyIiwiZGlzcGxheU5hbWUiOiJOZ28gR2lhIFBob25nIiwiYXZhdGFyIjoiaHR0cHM6Ly9jZG4uZGlzY29yZGFwcC5jb20vYXR0YWNobWVudHMvMTEyNjMyMTM3NTMzMDY5NzI3OC8xMTI2MzM3ODc3MjQwOTcxMzA0L2tpc3NwbmctbmluamEtY29tcHV0ZXItaWNvbnMtYXZhdGFyLXNhbXVyYWktYW5nbGUtNWI0NzkwZjZjMzk4OTEucG5nIiwic3RhdHVzIjoxLCJpYXQiOjE2ODg2NTE2MzEsImV4cCI6MTY4ODY1MTY0MX0.7_N_AWEAobeoLcu3uG2E2rXZR2la8_TkvmEvYAMBawc",
-        "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im5nb2dpYXBob25nMzIxQGdtYWlsLmNvbSIsImlkIjoiY2xqcXZrMDhlMDAwMHNibDBpaHA4aTgzbCIsInJvbGUiOiJ1c2VyIiwiZGlzcGxheU5hbWUiOiJOZ28gR2lhIFBob25nIiwiYXZhdGFyIjoiaHR0cHM6Ly9jZG4uZGlzY29yZGFwcC5jb20vYXR0YWNobWVudHMvMTEyNjMyMTM3NTMzMDY5NzI3OC8xMTI2MzM3ODc3MjQwOTcxMzA0L2tpc3NwbmctbmluamEtY29tcHV0ZXItaWNvbnMtYXZhdGFyLXNhbXVyYWktYW5nbGUtNWI0NzkwZjZjMzk4OTEucG5nIiwic3RhdHVzIjoxLCJpYXQiOjE2ODg2NTE2MzEsImV4cCI6MTY4ODczODAzMX0.sgWLjE7sUce5_0dakY7oWs0-SXFMjFv_FPdn8GdsPCM"
+        "refreshTokens": {
+            "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InZpbmhwaHVjY3NlQGdtYWlsLmNvbSIsImlkIjoiNDFiMGNhMDYtNGQzOS00ZjFlLWEzYTMtNjgwMzczNWYyMDIzIiwicm9sZSI6IkNVU1RPTUVSIiwiZGlzcGxheU5hbWUiOiJWxKluaCBQaMO6YyBUcuG6p24iLCJhdmF0YXIiOiJodHRwczovL3Jlcy5jbG91ZGluYXJ5LmNvbS9kbmV4Y2hmeHIvaW1hZ2UvdXBsb2FkL3YxNzEzODQwNzg2L3NhbXBsZXMvc21pbGUuanBnIiwiYWRkcmVzcyI6IjQ1IFTDom4gTOG6rXAsIETEqSBBbiwgQsOsbmggRMawxqFuZyIsInBob25lIjoiMDM5NjM1MDM2OSIsImdlbmRlciI6Ik1BTEUiLCJzdGF0dXMiOjEsImlhdCI6MTcxNzM4MjQ4NSwiZXhwIjoxNzE3NDY4ODg1fQ.t5RIdiX1AbtkjCEoeGeCXuLbNxDCYLtMnbJ_kjBcu8U",
+            "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InZpbmhwaHVjY3NlQGdtYWlsLmNvbSIsImlkIjoiNDFiMGNhMDYtNGQzOS00ZjFlLWEzYTMtNjgwMzczNWYyMDIzIiwicm9sZSI6IkNVU1RPTUVSIiwiZGlzcGxheU5hbWUiOiJWxKluaCBQaMO6YyBUcuG6p24iLCJhdmF0YXIiOiJodHRwczovL3Jlcy5jbG91ZGluYXJ5LmNvbS9kbmV4Y2hmeHIvaW1hZ2UvdXBsb2FkL3YxNzEzODQwNzg2L3NhbXBsZXMvc21pbGUuanBnIiwiYWRkcmVzcyI6IjQ1IFTDom4gTOG6rXAsIETEqSBBbiwgQsOsbmggRMawxqFuZyIsInBob25lIjoiMDM5NjM1MDM2OSIsImdlbmRlciI6Ik1BTEUiLCJzdGF0dXMiOjEsImlhdCI6MTcxNzM4MjQ4NSwiZXhwIjoxNzE4MjQ2NDg1fQ.OU9SL0G_Hz-tW9PeWqrcwgqRRGyo_N54pUubt7k_YtI"
+        }
     }
 }
 ```
 
-Response codes:
+Response messages:
 
-| Status Code | Message                       | Description                                                        |
-| ----------- | ----------------------------- | ------------------------------------------------------------------ |
-| 201         | Tokens refreshed successfully | Refresh token successfully                                         |
-| 400         | Validation failed             | Validate request body with constraints and throw errors if any |
-| 400         | Invalid token                 | Refresh token is invalid                                           |
+| Message                       | Description                                                        |
+| ----------------------------- | ------------------------------------------------------------------ |
+| Tokens refreshed successfully | Refresh token successfully                                         |
+| Validation failed             | Validate request body with constraints and throw errors if any |
+| Invalid token                 | Refresh token is invalid                                           |
 
 ### 5. Logout
 
 ```
-POST HTTP://localhost:8080/graphql
+POST http://localhost:8080/graphql
 ```
 
 Description: User logout
@@ -252,36 +254,35 @@ Response body:
 
 ```
 {
-    "statusCode": 200,
-    "message": "User logged out successfully",
     "data": {
-        "accessToken": "",
-        "refreshToken": ""
+        "logout": {
+            "accessToken": "",
+            "refreshToken": ""
+        }
     }
 }
 ```
 
-Response codes:
+Response messages:
 
-| Status Code | Message                      | Description             |
-| ----------- | ---------------------------- | ----------------------- |
-| 200         | User logged out successfully | Logout successfully     |
-| 400         | Token is expired                 | Access token is expired |
-| 401         | Unauthorized                 | No token is sent        |
+| Message                      | Description             |
+| ---------------------------- | ----------------------- |
+| User logged out successfully | Logout successfully     |
+| Token is expired             | Access token is expired |
+| Unauthorized                 | No token is sent        |
 
 ### 6. Confirm email
 
 ```
-POST /api/auth/confirm
+POST http://localhost:8080/graphql
 ```
-
 Description: Confirm email with verification token
 
 Request body :
 
 ```
 {
-  "query": "mutation($tokenInput: TokenInput!) { confirmEmail(tokenInput: $tokenInput) { accessToken refreshToken user { id email displayName avatar role status } } }",
+  "query": "mutation($tokenInput: TokenDto!) { confirmEmail(tokenInput: $tokenInput) { accessToken refreshToken user { id email displayName avatar role status } } }",
   "variables": {
     "tokenInput": {
       "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjhhZDllNWU3LWZjZjMtNGNkZC1iZjBkLTE4ZDhhMmYwNmE4ZiIsImlhdCI6MTcxNTcwNzA2MCwiZXhwIjoxNzE1NzA3OTYwfQ.WzZsyhqxWiVQl0_Y6EFru0j5_FGqL9z4lW4IcDeFR_4"
@@ -303,31 +304,31 @@ Response body :
 
 ```
 {
-    "statusCode": 200,
-    "message": "Verify account successfully",
     "data": {
-        "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im5nb2dpYXBob25nMTIzQGdtYWlsLmNvbSIsImlkIjoiY2xqcjdhMXU0MDAwMHNibnVmZmFrZnB6cyIsInJvbGUiOiJ1c2VyIiwiZGlzcGxheU5hbWUiOiJOZ28gR2lhIFBob25nIiwiYXZhdGFyIjoiaHR0cHM6Ly9jZG4uZGlzY29yZGFwcC5jb20vYXR0YWNobWVudHMvMTEyNjMyMTM3NTMzMDY5NzI3OC8xMTI2MzM3ODc3MjQwOTcxMzA0L2tpc3NwbmctbmluamEtY29tcHV0ZXItaWNvbnMtYXZhdGFyLXNhbXVyYWktYW5nbGUtNWI0NzkwZjZjMzk4OTEucG5nIiwic3RhdHVzIjoxLCJpYXQiOjE2ODg2NTIwMzMsImV4cCI6MTY4ODY1MjA0M30.fXesrkZc8wTTVG8K0jFNw9USICbib9MZZDxTYoyNYHc",
-        "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im5nb2dpYXBob25nMTIzQGdtYWlsLmNvbSIsImlkIjoiY2xqcjdhMXU0MDAwMHNibnVmZmFrZnB6cyIsInJvbGUiOiJ1c2VyIiwiZGlzcGxheU5hbWUiOiJOZ28gR2lhIFBob25nIiwiYXZhdGFyIjoiaHR0cHM6Ly9jZG4uZGlzY29yZGFwcC5jb20vYXR0YWNobWVudHMvMTEyNjMyMTM3NTMzMDY5NzI3OC8xMTI2MzM3ODc3MjQwOTcxMzA0L2tpc3NwbmctbmluamEtY29tcHV0ZXItaWNvbnMtYXZhdGFyLXNhbXVyYWktYW5nbGUtNWI0NzkwZjZjMzk4OTEucG5nIiwic3RhdHVzIjoxLCJpYXQiOjE2ODg2NTIwMzMsImV4cCI6MTY4ODczODQzM30.GVJ6zjHboMBeicJUgvX86bbt43fmi15kkVKKsNv8bW8",
-        "user": {
-            "id": "cljr7a1u40000sbnuffakfpzs",
-            "email": "ngogiaphong123@gmail.com",
-            "displayName": "Ngo Gia Phong",
-            "avatar": "https://cdn.discordapp.com/attachments/1126321375330697278/1126337877240971304/kisspng-ninja-computer-icons-avatar-samurai-angle-5b4790f6c39891.png",
-            "role": "user",
-            "status": 1
+        "confirmEmail": {
+            "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBodWMudHJhbnZpbmgxM0BoY211dC5lZHUudm4iLCJpZCI6IjllZjQ3MWY2LWVkNGEtNGZkNi1iZTJlLTM5YTdjN2Y2MjA5MSIsInJvbGUiOiJDVVNUT01FUiIsImRpc3BsYXlOYW1lIjoiUGjDumMgVHLhuqduIiwiYXZhdGFyIjpudWxsLCJhZGRyZXNzIjpudWxsLCJwaG9uZSI6bnVsbCwiZ2VuZGVyIjpudWxsLCJzdGF0dXMiOjEsImlhdCI6MTcxNzM4MjgwMywiZXhwIjoxNzE3NDY5MjAzfQ.U1N_VWGEQUuQhcNH75tmA6go6ibwEnYbO1cWnguDJaA",
+            "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBodWMudHJhbnZpbmgxM0BoY211dC5lZHUudm4iLCJpZCI6IjllZjQ3MWY2LWVkNGEtNGZkNi1iZTJlLTM5YTdjN2Y2MjA5MSIsInJvbGUiOiJDVVNUT01FUiIsImRpc3BsYXlOYW1lIjoiUGjDumMgVHLhuqduIiwiYXZhdGFyIjpudWxsLCJhZGRyZXNzIjpudWxsLCJwaG9uZSI6bnVsbCwiZ2VuZGVyIjpudWxsLCJzdGF0dXMiOjEsImlhdCI6MTcxNzM4MjgwMywiZXhwIjoxNzE4MjQ2ODAzfQ.a51Pt4KkyUFFwDQOB6rNNK4On92CPPb3YMADRHXT1G4",
+            "user": {
+                "id": "9ef471f6-ed4a-4fd6-be2e-39a7c7f62091",
+                "email": "phuc.tranvinh13@hcmut.edu.vn",
+                "displayName": "Phúc Trần",
+                "avatar": null,
+                "role": "CUSTOMER",
+                "status": 1
+            }
         }
     }
 }
 ```
 
-Response codes:
+Response messages:
 
-| Status Code | Message           | Description                                                        |
-| ----------- | ----------------- | ------------------------------------------------------------------ |
-| 200         | Verify account    | Verify account successfully                                        |
-| 400         | Validation failed | Validate request body with constraints and throw errors if any |
-| 400         | Invalid token     | Token is invalid                                                   |
-| 400         | Token expired     | Token is expired                                                   |
+| Message           | Description                                                        |
+| ----------------- | ------------------------------------------------------------------ |
+| Verify account    | Verify account successfully                                        |
+| Validation failed | Validate request body with constraints and throw errors if any |
+| Invalid token     | Token is invalid                                                   |
+| Token expired     | Token is expired                                                   |
 
 ### 7. Forgot password
 
@@ -363,20 +364,20 @@ Response body :
 
 ```
 {
-    "statusCode": 200,
-    "message": "Reset password link sent successfully",
-    "data": null
+    "data": {
+        "forgotPassword": "Reset password link sent successfully"
+    }
 }
 ```
 
-Response codes:
+Response messages:
 
-| Status Code | Message                                               | Description                                                        |
-| ----------- | ----------------------------------------------------- | ------------------------------------------------------------------ |
-| 200         | Reset password link sent                              | Reset password link sent successfully                              |
-| 400         | Validation failed                                     | Validate request body with constraints and throw errors if any |
-| 400         | User with this email does not exist                   | User with this email not found                                     |
-| 400         | Your account is not active, please confirm your email | User with this email already exists and account is not activated   |
+| Message                                               | Description                                                        |
+| ----------------------------------------------------- | ------------------------------------------------------------------ |
+| Reset password link sent                              | Reset password link sent successfully                              |
+| Validation failed                                     | Validate request body with constraints and throw errors if any |
+| User with this email does not exist                   | User with this email not found                                     |
+| Your account is not active, please confirm your email | User with this email already exists and account is not activated   |
 
 ### 8. Reset password
 
@@ -416,32 +417,35 @@ Response body :
 
 ```
 {
-    "statusCode": 200,
-    "message": "Password reset successfully",
     "data": {
-        "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im5nb2dpYXBob25nMTIzQGdtYWlsLmNvbSIsImlkIjoiY2xqcjdhMXU0MDAwMHNibnVmZmFrZnB6cyIsInJvbGUiOiJ1c2VyIiwiZGlzcGxheU5hbWUiOiJOZ28gR2lhIFBob25nIiwiYXZhdGFyIjoiaHR0cHM6Ly9jZG4uZGlzY29yZGFwcC5jb20vYXR0YWNobWVudHMvMTEyNjMyMTM3NTMzMDY5NzI3OC8xMTI2MzM3ODc3MjQwOTcxMzA0L2tpc3NwbmctbmluamEtY29tcHV0ZXItaWNvbnMtYXZhdGFyLXNhbXVyYWktYW5nbGUtNWI0NzkwZjZjMzk4OTEucG5nIiwic3RhdHVzIjoxLCJpYXQiOjE2ODg2NTI2OTAsImV4cCI6MTY4ODY1MjcwMH0.HzXAg2aMLQKuupwiS8hMkbBaNJtBHjqnqRywRbDkZZw",
-        "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im5nb2dpYXBob25nMTIzQGdtYWlsLmNvbSIsImlkIjoiY2xqcjdhMXU0MDAwMHNibnVmZmFrZnB6cyIsInJvbGUiOiJ1c2VyIiwiZGlzcGxheU5hbWUiOiJOZ28gR2lhIFBob25nIiwiYXZhdGFyIjoiaHR0cHM6Ly9jZG4uZGlzY29yZGFwcC5jb20vYXR0YWNobWVudHMvMTEyNjMyMTM3NTMzMDY5NzI3OC8xMTI2MzM3ODc3MjQwOTcxMzA0L2tpc3NwbmctbmluamEtY29tcHV0ZXItaWNvbnMtYXZhdGFyLXNhbXVyYWktYW5nbGUtNWI0NzkwZjZjMzk4OTEucG5nIiwic3RhdHVzIjoxLCJpYXQiOjE2ODg2NTI2OTAsImV4cCI6MTY4ODczOTA5MH0.vQjJSS3DJh1s9w8Se7gALSDxe6RiLFl30KUBPerD0dM",
-        "user": {
-            "id": "cljr7a1u40000sbnuffakfpzs",
-            "email": "ngogiaphong123@gmail.com",
-            "displayName": "Ngo Gia Phong",
-            "avatar": "https://cdn.discordapp.com/attachments/1126321375330697278/1126337877240971304/kisspng-ninja-computer-icons-avatar-samurai-angle-5b4790f6c39891.png",
-            "role": "user",
-            "status": 1
+        "resetPassword": {
+            "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBodWMudHJhbnZpbmgxM0BoY211dC5lZHUudm4iLCJpZCI6IjllZjQ3MWY2LWVkNGEtNGZkNi1iZTJlLTM5YTdjN2Y2MjA5MSIsInJvbGUiOiJDVVNUT01FUiIsImRpc3BsYXlOYW1lIjoiUGjDumMgVHLhuqduIiwiYXZhdGFyIjpudWxsLCJhZGRyZXNzIjpudWxsLCJwaG9uZSI6bnVsbCwiZ2VuZGVyIjpudWxsLCJzdGF0dXMiOjEsImlhdCI6MTcxNzM4Mjk1NywiZXhwIjoxNzE3NDY5MzU3fQ.nAI52kivl1jI46MlD9YpLUSZ9KaVB6RanBek2yp9K54",
+            "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBodWMudHJhbnZpbmgxM0BoY211dC5lZHUudm4iLCJpZCI6IjllZjQ3MWY2LWVkNGEtNGZkNi1iZTJlLTM5YTdjN2Y2MjA5MSIsInJvbGUiOiJDVVNUT01FUiIsImRpc3BsYXlOYW1lIjoiUGjDumMgVHLhuqduIiwiYXZhdGFyIjpudWxsLCJhZGRyZXNzIjpudWxsLCJwaG9uZSI6bnVsbCwiZ2VuZGVyIjpudWxsLCJzdGF0dXMiOjEsImlhdCI6MTcxNzM4Mjk1NywiZXhwIjoxNzE4MjQ2OTU3fQ.wWv38FecGZhsuernZQbh74fQzk5e0jvQN3_3dZlHddw",
+            "user": {
+                "id": "9ef471f6-ed4a-4fd6-be2e-39a7c7f62091",
+                "email": "phuc.tranvinh13@hcmut.edu.vn",
+                "displayName": "Phúc Trần",
+                "avatar": null,
+                "role": "CUSTOMER",
+                "gender": null,
+                "status": 1,
+                "address": null,
+                "phone": null
+            }
         }
     }
 }
 ```
 
-Response codes:
+Response messages:
 
-| Status Code | Message                                | Description                                                        |
-| ----------- | -------------------------------------- | ------------------------------------------------------------------ |
-| 200         | Password reset successfully            | Password reset successfully                                        |
-| 400         | Validation failed                      | Validate request body with constraints and throw errors if any |
-| 400         | Invalid token                          | Token is invalid                                                   |
-| 400         | Password do not match confirm password | Password and confirm password don't match                          |
-| 400         | Token expired     | Token is expired                                                   |
+| Message                                | Description                                                        |
+| -------------------------------------- | ------------------------------------------------------------------ |
+| Password reset successfully            | Password reset successfully                                        |
+| Validation failed                      | Validate request body with constraints and throw errors if any |
+| Invalid token                          | Token is invalid                                                   |
+| Password do not match confirm password | Password and confirm password don't match                          |
+| Token expired     | Token is expired                                                   |
 
 ### 9. Oauth login
 
@@ -483,26 +487,25 @@ Optional query parameters: None
 Response body :
 ```
 {
-    "statusCode": 200,
-    "message": "User logged in successfully",
     "data": {
-        "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRvazIzMDhAZ21haWwuY29tIiwiaWQiOiJjbGp1c2k1OHkwMDAwazY5emt3Yndyazl5Iiwicm9sZSI6InVzZXIiLCJkaXNwbGF5TmFtZSI6IlBo4bqhbSBRdeG7kWMgQ8aw4budbmciLCJhdmF0YXIiOiJodHRwczovL2F2YXRhcnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tL3UvNDQ5OTg3Njg_dj00Iiwic3RhdHVzIjoxLCJpYXQiOjE2ODg5MDU5MzQsImV4cCI6MTY4ODkwNTk0NH0.Aq6JtCxAvyRF3BVThdtpdA7CUbCjmY_3yuzJFVpTpHI",
-        "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRvazIzMDhAZ21haWwuY29tIiwiaWQiOiJjbGp1c2k1OHkwMDAwazY5emt3Yndyazl5Iiwicm9sZSI6InVzZXIiLCJkaXNwbGF5TmFtZSI6IlBo4bqhbSBRdeG7kWMgQ8aw4budbmciLCJhdmF0YXIiOiJodHRwczovL2F2YXRhcnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tL3UvNDQ5OTg3Njg_dj00Iiwic3RhdHVzIjoxLCJpYXQiOjE2ODg5MDU5MzQsImV4cCI6MTY4ODk5MjMzNH0.w0Gz9QEGz7VUxNtaGFCmnppN9TGpcGosRWxN0sgAfP8",
-        "user": {
-            "id": "cljusi58y0000k69zkwbwrk9y",
-            "email": "dok2308@gmail.com",
-            "displayName": "Phạm Quốc Cường",
-            "avatar": "https://avatars.githubusercontent.com/u/44998768?v=4",
-            "role": "user",
-            "status": 1
+        "oauth": {
+            "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjAwNmY1YmFlLWZkN2ItNDA1Ny1hOTliLWU0ZGUyYTEzOGQyZiIsImVtYWlsIjoidmluaHBodWNjbGFAZ21haWwuY29tIiwicm9sZSI6IkNVU1RPTUVSIiwiZGlzcGxheU5hbWUiOiJWxKluaCBQaMO6YyBUcuG6p24iLCJhdmF0YXIiOiJodHRwczovL2xoMy5nb29nbGV1c2VyY29udGVudC5jb20vYS9BQ2c4b2NLc2ZYMXV2V2lZcC1FdGFScjVBanJ4WU9ZS3Q3dEVSWnVEOHZxSjQ0VzhNUFN1b1E9czk2LWMiLCJhZGRyZXNzIjoiNDUgVMOibiBM4bqtcCwgRMSpIEFuLCBCw6xuaCBExrDGoW5nIiwicGhvbmUiOiIwMzk2MzUwMzY5IiwiZ2VuZGVyIjoiTUFMRSIsInN0YXR1cyI6MSwiaWF0IjoxNzE3MzgzMDA1LCJleHAiOjE3MTc0Njk0MDV9.0ZleAJ8mJA6nrxXJ0P1Iq85LeHVyoa6TKVW86kIFCQM",
+            "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjAwNmY1YmFlLWZkN2ItNDA1Ny1hOTliLWU0ZGUyYTEzOGQyZiIsImVtYWlsIjoidmluaHBodWNjbGFAZ21haWwuY29tIiwicm9sZSI6IkNVU1RPTUVSIiwiZGlzcGxheU5hbWUiOiJWxKluaCBQaMO6YyBUcuG6p24iLCJhdmF0YXIiOiJodHRwczovL2xoMy5nb29nbGV1c2VyY29udGVudC5jb20vYS9BQ2c4b2NLc2ZYMXV2V2lZcC1FdGFScjVBanJ4WU9ZS3Q3dEVSWnVEOHZxSjQ0VzhNUFN1b1E9czk2LWMiLCJhZGRyZXNzIjoiNDUgVMOibiBM4bqtcCwgRMSpIEFuLCBCw6xuaCBExrDGoW5nIiwicGhvbmUiOiIwMzk2MzUwMzY5IiwiZ2VuZGVyIjoiTUFMRSIsInN0YXR1cyI6MSwiaWF0IjoxNzE3MzgzMDA1LCJleHAiOjE3MTgyNDcwMDV9.gZWyAzMFBDUcQfmZYJMDgNCfOLxQ_l-DOZTXpdS1qgA",
+            "user": {
+                "id": "006f5bae-fd7b-4057-a99b-e4de2a138d2f",
+                "displayName": "Vĩnh Phúc Trần",
+                "address": "45 Tân Lập, Dĩ An, Bình Dương",
+                "avatar": "https://lh3.googleusercontent.com/a/ACg8ocKsfX1uvWiYp-EtaRr5AjrxYOYKt7tERZuD8vqJ44W8MPSuoQ=s96-c",
+                "gender": "MALE"
+            }
         }
     }
 }
 ```
 
-Response codes:
+Response messages:
 
-| Status Code | Message                     | Description                |
-| ----------- | --------------------------- | -------------------------- |
-| 200         | User logged in successfully | Login successfully         |
-| 400         | Validation failed           | Validate request body with constraints and throw errors if any |
+| Message                     | Description                |
+| --------------------------- | -------------------------- |
+| User logged in successfully | Login successfully         |
+| Validation failed           | Validate request body with constraints and throw errors if any |
