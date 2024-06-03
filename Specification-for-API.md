@@ -5,9 +5,10 @@
 - [4. Refresh token](#4-refresh-token)
 - [5. Logout](#5-logout)
 - [6. Confirm email](#6-confirm-email)
-- [7. Forgot password](#8-forgot-password)
-- [8. Reset password](#9-reset-password)
-- [9. Oauth login](#10-oauth-login)
+- [7. Forgot password](#7-forgot-password)
+- [8. Reset password](#8-reset-password)
+- [9. Oauth login](#9-oauth-login)
+- [10. Change password](#10-change-password)
 
 ### 1. Register
 
@@ -509,3 +510,93 @@ Response messages:
 | --------------------------- | -------------------------- |
 | User logged in successfully | Login successfully         |
 | Validation failed           | Validate request body with constraints and throw errors if any |
+
+### 10. Change password
+
+```
+POST http://localhost:8080/graphql
+```
+
+Description: Change user's password
+
+Request body:
+
+```
+{
+  "query": "mutation ($changePasswordInput: ChangePasswordDto!) { changePassword(changePasswordInput: $changePasswordInput) }",
+  "variables": {
+    "changePasswordInput": {
+      "oldPassword": "12345678",
+      "newPassword": "123456789",
+      "confirmPassword": "123456789"
+    }
+  }
+}
+
+```
+
+Request body constraints:
+
+| Field           | Type   | Constraints                              |
+| --------------- | ------ | ---------------------------------------- |
+| email           | string | Must be email format                     |
+
+Optional query parameters: None
+
+Response body :
+```
+{
+    "data": {
+        "changePassword": true
+    }
+}
+```
+
+Response messages:
+
+| Message                     | Description                |
+| --------------------------- | -------------------------- |
+| User change password successfully | Change password successfully         |
+| Validation failed           | Validate request body with constraints and throw errors if any |
+
+### 11. Get user profile
+
+```
+GET {{baseURL}}/api/user/profile
+```
+
+Description: Get user's information
+
+Request body: None
+
+Request body constraints: None
+
+Optional query parameters: None
+
+Response body:
+
+```
+{
+    "statusCode": 200,
+    "message": "Profile retrieved successfully",
+    "data": {
+        "id": "41b0ca06-4d39-4f1e-a3a3-6803735f2023",
+        "email": "vinhphuccse@gmail.com",
+        "displayName": "Vĩnh Phúc Trần",
+        "avatar": "https://res.cloudinary.com/dnexchfxr/image/upload/v1713840786/samples/smile.jpg",
+        "address": "45 Tân Lập, Dĩ An, Bình Dương",
+        "phone": "0396350369",
+        "gender": "MALE",
+        "role": "CUSTOMER",
+        "status": 1,
+        "loginFrom": ""
+    }
+}
+```
+
+Response codes:
+| Status Code | Message | Description |
+| ------------- | ------------------------------------------------ | ---------------------------------------------- |
+| 200 | Profile retrieved successfully | Get user's information successfully |
+400 | Validation failed | Validate request body with constraints and throw errors if any |
+
