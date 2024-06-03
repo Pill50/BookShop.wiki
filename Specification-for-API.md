@@ -9,6 +9,7 @@
 - [8. Reset password](#8-reset-password)
 - [9. Oauth login](#9-oauth-login)
 - [10. Change password](#10-change-password)
+- [11. Get user's profile](#11-get-profile)
 
 ### 1. Register
 
