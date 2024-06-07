@@ -1,6 +1,6 @@
 ## System Architecture
 
-![System Architecture](https://github.com/Pill50/BookShop/assets/70811800/6d121dd7-9548-476a-b3d3-d50ba652ba63)
+![System Architecture](https://github.com/Pill50/BookShop/assets/70811800/ccd11e01-15e6-4c7d-bfcd-144376d84514)
 
 ### I divide the system architecture into 3 main components: client, server and database
 - For users, the app executes in a stream from frontend <-> server <-> Database
